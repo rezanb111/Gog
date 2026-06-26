@@ -12,7 +12,7 @@ RUN ARCH=$(uname -m) && \
     else \
         DOWNLOAD_URL="https://assets.gaganode.com/gaganode_releases/gaganode/v0.0.1/gaganode-linux-amd64.tar.gz"; \
     fi && \
-    curl -L $DOWNLOAD_URL -o gaganode.tar.gz && \
+    curl -k -L $DOWNLOAD_URL -o gaganode.tar.gz && \
     tar -xzf gaganode.tar.gz && \
     rm -f gaganode.tar.gz && \
     mv gaganode-*/* . && \
