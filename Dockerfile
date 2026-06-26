@@ -1,18 +1,18 @@
-FROM alpine:latest
+FROM ubuntu:22.04
 
-RUN apk add --no-cache curl tar ca-certificates
+RUN apt-get update && apt-get install -y curl tar ca-certificates && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
 RUN ARCH=$(uname -m) && \
     if [ "$ARCH" = "x86_64" ]; then \
-        DOWNLOAD_URL="https://assets.gaganode.com/gaganode_releases/gaganode/v0.0.1/gaganode-linux-amd64.tar.gz"; \
+        DOWNLOAD_URL="https://github.com/gaganode/gaganode/releases/download/v0.0.3/gaganode-linux-amd64.tar.gz"; \
     elif [ "$ARCH" = "aarch64" ] || [ "$ARCH" = "arm64" ]; then \
-        DOWNLOAD_URL="https://assets.gaganode.com/gaganode_releases/gaganode/v0.0.1/gaganode-linux-arm64.tar.gz"; \
+        DOWNLOAD_URL="https://github.com/gaganode/gaganode/releases/download/v0.0.3/gaganode-linux-arm64.tar.gz"; \
     else \
-        DOWNLOAD_URL="https://assets.gaganode.com/gaganode_releases/gaganode/v0.0.1/gaganode-linux-amd64.tar.gz"; \
+        DOWNLOAD_URL="https://github.com/gaganode/gaganode/releases/download/v0.0.3/gaganode-linux-amd64.tar.gz"; \
     fi && \
-    curl -k -L $DOWNLOAD_URL -o gaganode.tar.gz && \
+    curl -L $DOWNLOAD_URL -o gaganode.tar.gz && \
     tar -xzf gaganode.tar.gz && \
     rm -f gaganode.tar.gz && \
     mv gaganode-*/* . && \
@@ -20,4 +20,4 @@ RUN ARCH=$(uname -m) && \
 
 ENV TOKEN=acyvmyzbdsbepnuqe3dcf512a4f006b1
 
-CMD ./gaganode config set --token=$TOKEN && ./gaganode
+CMD ./gaganode config set --token=$TOKEN && ./apps/gaganode/gaganode
